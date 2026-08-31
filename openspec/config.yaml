@@ -1,0 +1,47 @@
+schema: spec-driven
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+# Add your tech stack, conventions, style guides, domain knowledge, etc.
+# Example:
+#   context: |
+#     Tech stack: TypeScript, React, Node.js
+#     We use conventional commits
+#     Domain: e-commerce platform
+context: |
+  KillerPDF is a WPF desktop PDF reader/editor for Windows, .NET Framework 4.8 (net48),
+  assembly name KillerPDF.App. Single MainWindow hosts one or two editor panes; each open
+  document lives in a DocumentSession (view mode/zoom + annotations + undo + form values).
+  Key libraries: PDFsharp 6.2.4, PdfPig 0.1.15, Docnet.Core 2.6.0 (PDFium), Tesseract 5.2.0,
+  CommunityToolkit.Mvvm 8.4.2, Costura.Fody 6.2.0. Code layout: Features/<area>/<Controller>
+  + I<Area>Host contract implemented by MainWindow; Services/ hold engine wrappers
+  (OcrService, PdfBurn, PdfScrub, PdfImport, ThemeManager, LocaleManager ...); Models/ hold
+  annotation/undo/stamp/viewer state types; Controls/Viewer/PdfViewer.* are partials of the
+  viewer control. OCR language catalog: 12 languages on-demand traineddata. Localization:
+  12 resource dictionaries in Strings/. Themes: 4 accents (98SE, Black, Dark, Light).
+  CLI: headless commands (merge, split, extract-pages, to-image, flatten, print, decrypt,
+  ocr, batch-resave) with exit codes 0/1/2. Tests live in KillerPDF.Tests (xUnit-style).
+  Baseline capabilities (brownfield) are captured under openspec/specs; autotranslate is NOT
+  present in this clone and must be introduced via a change proposal, never assumed.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
